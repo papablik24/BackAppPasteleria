@@ -38,7 +38,7 @@ public class PastelitoService {
                 pastelitoExiste.setDescripcion(pastelito.getDescripcion());
                 pastelitoExiste.setPrecio(pastelito.getPrecio());
                 pastelitoExiste.setPrecioOferta(pastelito.getPrecioOferta());
-                pastelitoExiste.setImage(pastelito.getImage());
+                // Nota: No actualizamos imageUrl directamente porque tiene un getter @Transient
                 return pastelitosRepository.save(pastelitoExiste);
             });
     }
