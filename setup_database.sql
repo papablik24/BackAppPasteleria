@@ -2,13 +2,17 @@
 -- SCRIPT DE LIMPIEZA TOTAL Y RECREACIÓN (COINCIDE CON MODELOS JAVA)
 -- =============================================================================
 
+-- 0. SELECCIONAR O CREAR LA BASE DE DATOS (Recomendado ponerlo al inicio)
+CREATE DATABASE IF NOT EXISTS app_pasteleria_db;
+USE app_pasteleria_db;
+
 -- 1. APAGAR SEGURIDAD DE CLAVES FORÁNEAS (OBLIGATORIO PARA LIMPIAR)
 SET FOREIGN_KEY_CHECKS = 0;
 
 -- 2. BORRAR TODAS LAS POSIBLES TABLAS
 DROP TABLE IF EXISTS orden_items;
 DROP TABLE IF EXISTS orden;
-DROP TABLE IF EXISTS carrito_items;
+DROP TABLE IF EXISTS carrito_items; -- Por si acaso existía con otro nombre
 DROP TABLE IF EXISTS item_carrito;
 DROP TABLE IF EXISTS carrito;
 DROP TABLE IF EXISTS pastelitos;
@@ -16,8 +20,9 @@ DROP TABLE IF EXISTS productos;
 DROP TABLE IF EXISTS usuarios;
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS categorias;
+DROP TABLE IF EXISTS meal; -- Borramos la tabla extra si existe
 
--- 3. CREAMOS LA ESTRUCTURA LIMPIA (COINCIDE EXACTAMENTE CON LOS MODELOS JAVA)
+-- 3. CREAMOS LA ESTRUCTURA LIMPIA
 
 -- Tabla Usuarios (coincide con Usuario.java)
 CREATE TABLE usuarios (
@@ -40,19 +45,23 @@ CREATE TABLE pastelitos (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Tabla Carrito (coincide con Carrito.java)
+-- AHORA INCLUYE nombre_usuario
 CREATE TABLE carrito (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     usuario_id BIGINT,
+    nombre_usuario VARCHAR(255), -- Columna nueva solicitada
     CONSTRAINT fk_carrito_usuario FOREIGN KEY (usuario_id) 
         REFERENCES usuarios(id) ON DELETE CASCADE,
     INDEX idx_usuario (usuario_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Tabla Item_Carrito (coincide con ItemCarrito.java - pastelito_id es VARCHAR)
+-- AHORA INCLUYE nombre_pastelito
 CREATE TABLE item_carrito (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     carrito_id BIGINT,
     pastelito_id VARCHAR(50),
+    nombre_pastelito VARCHAR(255), -- Columna nueva solicitada
     cantidad INT,
     CONSTRAINT fk_item_carrito_carrito FOREIGN KEY (carrito_id) 
         REFERENCES carrito(id) ON DELETE CASCADE,
@@ -61,6 +70,14 @@ CREATE TABLE item_carrito (
     INDEX idx_carrito (carrito_id),
     INDEX idx_pastelito (pastelito_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Tabla extra (Meal) que tenías en el script original
+CREATE TABLE IF NOT EXISTS `meal` (
+  `id_meal` VARCHAR(255) NOT NULL,
+  `str_meal` VARCHAR(255),
+  `str_meal_thumb` VARCHAR(255),
+  PRIMARY KEY (`id_meal`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- 4. CARGA DE DATOS
 
@@ -87,13 +104,3 @@ INSERT INTO pastelitos (id, categoria, nombre, precio, descripcion, precio_ofert
 
 -- 5. ENCENDER SEGURIDAD NUEVAMENTE
 SET FOREIGN_KEY_CHECKS = 1;
-
-CREATE DATABASE IF NOT EXISTS app_pasteleria_db;
-USE app_pasteleria_db;
-
-CREATE TABLE IF NOT EXISTS `meal` (
-  `id_meal` VARCHAR(255) NOT NULL,
-  `str_meal` VARCHAR(255),
-  `str_meal_thumb` VARCHAR(255),
-  PRIMARY KEY (`id_meal`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
