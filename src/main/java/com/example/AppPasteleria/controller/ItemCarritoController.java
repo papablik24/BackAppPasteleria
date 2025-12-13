@@ -147,4 +147,39 @@ public class ItemCarritoController {
             .map(itemUpdate -> ResponseEntity.ok(itemUpdate))
             .orElseGet(() -> ResponseEntity.notFound().build());
     }
+
+    // Endpoint específico para actualizar solo la cantidad
+    @PutMapping("/update-cantidad/{id}")
+    public ResponseEntity<?> updateCantidad(@PathVariable Long id, @RequestBody Map<String, Object> payload) {
+        try {
+            if (!payload.containsKey("cantidad")) {
+                return ResponseEntity.badRequest().body("Error: cantidad es requerida");
+            }
+            
+            Integer nuevaCantidad = Integer.valueOf(payload.get("cantidad").toString());
+            
+            if (nuevaCantidad <= 0) {
+                return ResponseEntity.badRequest().body("Error: cantidad debe ser mayor a 0");
+            }
+            
+            System.out.println("🔄 Actualizando cantidad del item " + id + " a: " + nuevaCantidad);
+            
+            Optional<ItemCarrito> itemOpt = itemCarritoService.getItemById(id);
+            if (!itemOpt.isPresent()) {
+                System.out.println("❌ Item no encontrado con ID: " + id);
+                return ResponseEntity.notFound().build();
+            }
+            
+            ItemCarrito item = itemOpt.get();
+            item.setCantidad(nuevaCantidad);
+            ItemCarrito updated = itemCarritoService.saveItem(item);
+            
+            System.out.println("✅ Cantidad actualizada exitosamente - Nueva cantidad: " + updated.getCantidad());
+            return ResponseEntity.ok(updated);
+        } catch (Exception e) {
+            System.out.println("❌ Error actualizando cantidad: " + e.getMessage());
+            e.printStackTrace();
+            return ResponseEntity.internalServerError().body("Error: " + e.getMessage());
+        }
+    }
 }

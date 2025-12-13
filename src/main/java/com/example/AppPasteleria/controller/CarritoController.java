@@ -26,7 +26,7 @@ public class CarritoController {
     @PostMapping("/save")
     public ResponseEntity<?> saveCarrito(@RequestBody Map<String, Object> payload) {
         try {
-            // Validar que venga usuarioId o userId
+            
             Object usuarioIdObj = payload.get("usuarioId");
             if (usuarioIdObj == null) {
                 usuarioIdObj = payload.get("userId");

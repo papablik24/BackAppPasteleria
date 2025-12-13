@@ -14,7 +14,7 @@ import com.example.AppPasteleria.service.UsuarioService;
 @RestController
 @RequestMapping("/api/usuarios")
 public class UsuarioController {
-    
+
     @Autowired
     private UsuarioService usuarioService;
 
@@ -39,23 +39,22 @@ public class UsuarioController {
     }
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<Usuario> updateUsuario(@PathVariable Long id, @RequestBody Usuario entity){
+    public ResponseEntity<Usuario> updateUsuario(@PathVariable Long id, @RequestBody Usuario entity) {
         return usuarioService.updateUsuario(id, entity)
-            .map(usuarioUpdate -> ResponseEntity.ok(usuarioUpdate))
-            .orElseGet(() -> ResponseEntity.notFound().build());
+                .map(usuarioUpdate -> ResponseEntity.ok(usuarioUpdate))
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> credentials) {
         String email = credentials.get("email");
         String contrasena = credentials.get("contrasena");
-        
-        Optional<Usuario> usuario = usuarioService.login(email, contrasena);
-        
-        if (usuario.isPresent()) {
-            return ResponseEntity.ok(usuario.get());
-        } else {
-            return ResponseEntity.status(401).body("Credenciales inválidas");
+
+        Optional<Usuario> usuarioOpt = usuarioService.login(email, contrasena);
+        if (usuarioOpt.isPresent()) {
+            return ResponseEntity.ok(usuarioOpt.get());
         }
+        return ResponseEntity.status(401).body("Credenciales incorrectas");
+
     }
 }

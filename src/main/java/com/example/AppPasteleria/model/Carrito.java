@@ -1,5 +1,6 @@
 package com.example.AppPasteleria.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -15,7 +16,19 @@ public class Carrito {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "usuario_id")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "carrito"})
     private Usuario usuario;
+    
+    @Column(name = "nombre_usuario")
+    private String nombreUsuario;
+    
+    @PrePersist
+    @PreUpdate
+    private void sincronizarNombreUsuario() {
+        if (usuario != null) {
+            this.nombreUsuario = usuario.getNombre() + " " + usuario.getApellido();
+        }
+    }
 }

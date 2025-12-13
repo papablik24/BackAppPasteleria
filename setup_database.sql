@@ -69,21 +69,31 @@ INSERT INTO usuarios (nombre, apellido, email, contrasena) VALUES
 ('Admin', 'Pasteleria', 'admin@pasteleria.com', 'admin123');
 
 INSERT INTO pastelitos (id, categoria, nombre, precio, descripcion, precio_oferta, image_url) VALUES
-('TC001', 'Tortas', 'Torta de Chocolate', 45000.0, 'Deliciosa torta de chocolate con capas de ganache', 40000.0, 'pastel1.png'),
-('TC002', 'Tortas', 'Torta de Frutas', 50000.0, 'Mezcla de frutas frescas y crema chantilly', 45000.0, 'pastel2.png'),
-('TT001', 'Tortas', 'Torta de Vainilla', 40000.0, 'Bizcocho de vainilla clásico con crema', 35000.0, 'pastel3.png'),
-('TT002', 'Tortas', 'Torta de Manjar', 42000.0, 'Torta tradicional con manjar y nueces', 38000.0, 'pastel4.png'),
-('PI001', 'Postres', 'Mousse de Chocolate', 5000.0, 'Postre individual cremoso y suave', 4500.0, 'pastel5.png'),
-('PI002', 'Postres', 'Tiramisú Clásico', 5500.0, 'Postre italiano con capas de café', 5000.0, 'pastel6.png'),
-('PSA001', 'Sin Azúcar', 'Torta de Naranja', 48000.0, 'Torta endulzada naturalmente', NULL, 'pastel7.png'),
-('PSA002', 'Sin Azúcar', 'Cheesecake', 47000.0, 'Cheesecake sin azúcar añadida', 42000.0, 'cheesecake.png'),
-('PT001', 'Tradicional', 'Empanada de Manzana', 3000.0, 'Empanada rellena de manzanas', NULL, 'pastel8.png'),
-('PT002', 'Tradicional', 'Tarta de Santiago', 6000.0, 'Tarta española con almendras', NULL, 'pastel9.png'),
-('PG001', 'Sin Gluten', 'Brownie', 4000.0, 'Brownie sin gluten', NULL, 'pastel10.png'),
-('PG002', 'Sin Gluten', 'Pan', 3500.0, 'Pan suave y esponjoso', NULL, 'pastel11.png'),
-('PV001', 'Vegano', 'Torta de Chocolate Vegana', 50000.0, 'Torta vegana húmeda', 45000.0, 'pastel12.png'),
-('PV002', 'Vegano', 'Galletas de Avena', 3500.0, 'Galletas veganas crujientes', NULL, 'pastel13.png'),
-('TE001', 'Especial', 'Torta de Boda', 60000.0, 'Torta elegante para bodas', NULL, 'pastel15.png');
+('TC001', 'Tortas Cuadradas', 'Torta Cuadrada de Chocolate', 45000.0, 'Deliciosa torta de chocolate con capas de ganache y un toque de avellanas. Personalizable con mensajes especiales', NULL, 'pastel1.png'),
+('TC002', 'Tortas Cuadradas', 'Torta Cuadrada de Frutas', 50000.0, 'Deliciosa torta de chocolate con capas de ganache y un toque de avellanas. Personalizable con mensajes especiales', 25000.0, 'pastel2.png'),
+('TT001', 'Tortas Circulares', 'Torta Circular de Vainilla', 40000.0, 'Bizcocho de vainilla clásico relleno con crema pastelera y cubierto con un glaseado dulce, perfecto para cualquier ocasión.', 32000.0, 'pastel3.png'),
+('TT002', 'Tortas Circulares', 'Torta Circular de Manjar', 42000.0, 'Torta tradicional chilena con manjar y nueces, un deleite para los amantes de los sabores dulces y clásicos.', 32000.0, 'pastel4.png'),
+('PI001', 'Postres Individuales', 'Mousse de Chocolate', 5000.0, 'Postre individual cremoso y suave, hecho con chocolate de alta calidad, ideal para los amantes del chocolate.', 3200.0, 'pastel5.png'),
+('PI002', 'Postres Individuales', 'Tiramisú Clásico', 5500.0, 'Un postre italiano individual con capas de café, mascarpone y cacao, perfecto para finalizar cualquier comida.', 4000.0, 'pastel6.png'),
+('PSA001', 'Productos Sin Azúcar', 'Torta Sin Azúcar de Naranja', 48000.0, 'Torta ligera y deliciosa, endulzada naturalmente, ideal para quienes buscan opciones más saludables.', NULL, 'pastel7.png'),
+('PSA002', 'Productos Sin Azúcar', 'Cheesecake Sin Azúcar', 47000.0, 'Suave y cremoso, este cheesecake es una opción perfecta para disfrutar sin culpa.', 35000.0, 'cheesecake.png'),
+('PT001', 'Pastelería Tradicional', 'Empanada de Manzana', 3000.0, 'Pastelería tradicional rellena de manzanas especiadas, perfecta para un dulce desayuno o merienda.', NULL, 'pastel8.png'),
+('PT002', 'Pastelería Tradicional', 'Tarta de Santiago', 6000.0, 'Tradicional tarta española hecha con almendras, azúcar, y huevos, una delicia para los amantes de los postres clásicos.', NULL, 'pastel9.png'),
+('PG001', 'Productos Sin Gluten', 'Brownie Sin Gluten', 4000.0, 'Rico y denso, este brownie es perfecto para quienes necesitan evitar el gluten sin sacrificar el sabor.', NULL, 'pastel10.png'),
+('PG002', 'Productos Sin Gluten', 'Pan Sin Gluten', 3500.0, 'Suave y esponjoso, ideal para sándwiches o para acompañar cualquier comida.', NULL, 'pastel11.png'),
+('PV001', 'Productos Veganos', 'Torta Vegana de Chocolate', 50000.0, 'Deliciosa torta de chocolate con capas de ganache y un toque de avellanas. Personalizable con mensajes especiales', 36500.0, 'pastel14.png'),
+('PV002', 'Productos Veganos', 'Galletas Veganas de Avena', 3500.0, 'Deliciosa torta de chocolate con capas de ganache y un toque de avellanas. Personalizable con mensajes especiales', NULL, 'pastel13.png'),
+('TE002', 'Tortas Especiales', 'Torta Especial de Boda', 60000.0, 'Elegante y deliciosa, esta torta está diseñada para ser el centro de atención en cualquier boda.', NULL, 'pastel15.png');
 
 -- 5. ENCENDER SEGURIDAD NUEVAMENTE
 SET FOREIGN_KEY_CHECKS = 1;
+
+CREATE DATABASE IF NOT EXISTS app_pasteleria_db;
+USE app_pasteleria_db;
+
+CREATE TABLE IF NOT EXISTS `meal` (
+  `id_meal` VARCHAR(255) NOT NULL,
+  `str_meal` VARCHAR(255),
+  `str_meal_thumb` VARCHAR(255),
+  PRIMARY KEY (`id_meal`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
